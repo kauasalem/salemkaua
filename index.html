@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>Kauã & Salem</title>
+</head>
+<body>
+    <h1>Nosso Cantinho - Kauã & Salem</h1>
+    <p>Nossas memórias e história contadas de uma maneira diferente</p>
+    
+    <div class="linha">
+        <div class="coluna-direita">
+            <div class="counters-container">
+                <div class="counter">
+                    <h1 id="dias-conheceram">0</h1>
+                    <p>Dias desde que nos conhecemos</p>
+                </div>
+                <div class="counter">
+                    <h1 id="dias-namoro">0</h1>
+                    <p>Dias de namoro</p>
+                </div>
+            </div>
+
+            <h3> Linha do Tempo </h3>
+
+            <div class="adicionar-evento-button" id="adicionar-evento-button"> Adicionar Momento </div>
+
+            <div class="timeline-wrapper"> 
+                <div class="timeline" id="timeline"></div>
+            </div>
+        </div>
+
+        <div class="coluna-esquerda">
+            <h3> Mensagem do Dia</h3>
+                <p class="mensagem-diaria" id="mensagem-diaria"> Te Amo </p>
+
+            <h3>Nossa Playlist</h3>
+            <div>
+                <iframe 
+                    id="spotifyEmbed"
+                    src="https://open.spotify.com/embed/track/05pKAafT85jeeNhZ6kq7HT"
+                    frameborder="0" allow="encrypted-media">
+                </iframe>
+            </div>
+        </div>
+
+          <!-- Modal -->
+        <div id="modal" class="modal">
+            <div class="modal-box">
+            <button id="closeModal" class="modal-close">✕</button>
+            <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="linha">
+        <div class="coluna-direita">
+            <h3> Galeria de Memórias </h3>
+            <div class="adicionar-evento-button" id="adicionar-memoria-button"> Adicionar Memória </div>
+            <div class="gallery" id="gallery"></div>
+
+        </div>
+
+        <div class="coluna-esquerda">
+            <h3> O que Amamos um no Outro </h3>
+            <div class="input-container">
+                <input type="text" id="nova-qualidade" placeholder="O que você ama nele?">
+                <button id="adicionar-qualidade">Adicionar</button>
+            </div>
+            <div class="qualidades-container" id="qualidades-container"></div>
+        </div>
+            
+    </div>
+
+    <div class="linha">
+        <div class="coluna-direita">
+            <h3> Nosso Mapa </h3>
+            <div id="map" style="height: 400px;"></div>
+        </div>
+
+        <div class="coluna-esquerda">
+            <h3> Planos Futuros </h3>
+            <div class="input-container">
+                <input type="text" id="novo-plano" placeholder="Para o futuro com ele quero...">
+                <button id="adicionar-plano">Adicionar</button>
+            </div>
+            <div class="planos-container" id="planos-container"></div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
